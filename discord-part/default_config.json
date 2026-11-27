@@ -1,0 +1,15 @@
+{
+    "logging_level" : "WARNING",
+    "prefix": ">",
+    "bot_owner": [],
+    "activity": {
+        "type": "playing",
+        "name": "N/A"
+    },
+    "token": "your-token-here",
+    "updater": {
+        "github_repo": "LiuLianMagicBox/LiuLianBot",
+        "branch": "master",
+        "auto_restart": false
+    }
+}

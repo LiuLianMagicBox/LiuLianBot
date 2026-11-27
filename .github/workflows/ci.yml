@@ -1,0 +1,59 @@
+name: Go CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  bot:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: go build ./...
+      - run: go vet ./...
+      - run: go test ./...
+      - name: Check the OpenWrt deployment bundle
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          bundle=$(sh deploy/openwrt/build.sh x86_64)
+          tar -xzf "$bundle" -C "$RUNNER_TEMP"
+          sh -n "$RUNNER_TEMP/liulianbot-openwrt/install.sh"
+          sh -n "$RUNNER_TEMP/liulianbot-openwrt/liulianbot.init"
+          "$RUNNER_TEMP/liulianbot-openwrt/liulianbot" version
+      - name: Verify generated command documentation
+        shell: bash
+        run: |
+          go run ./discord-part/cmd/liulianbot commands > "$RUNNER_TEMP/commands.md"
+          diff -u --strip-trailing-cr discord-part/tools/interaction_args.md "$RUNNER_TEMP/commands.md"
+
+  mysql:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Run race tests against MySQL
+        shell: bash
+        run: |
+          set -euo pipefail
+          MYSQL_ROOT_PASSWORD=$(openssl rand -hex 32)
+          export MYSQL_ROOT_PASSWORD
+          echo "::add-mask::$MYSQL_ROOT_PASSWORD"
+          container=$(docker run -d --env MYSQL_ROOT_PASSWORD --env 'MYSQL_ROOT_HOST=%' -p 127.0.0.1::3306 mysql:8.4)
+          trap 'docker rm -fv "$container" > /dev/null' EXIT
+          port=$(docker port "$container" 3306/tcp)
+          for attempt in {1..60}; do
+            if docker exec "$container" sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql --protocol=tcp -h 127.0.0.1 -uroot -e "SELECT 1"' >/dev/null 2>&1; then break; fi
+            sleep 2
+          done
+          export LIULIANBOT_TEST_MYSQL="root:$MYSQL_ROOT_PASSWORD@tcp($port)/"
+          go test -race ./...

@@ -1,0 +1,23 @@
+[Unit]
+Description=LiuLian Discord bot
+Wants=network-online.target
+After=network-online.target docker.service
+
+[Service]
+Type=simple
+User=liulianbot
+Group=liulianbot
+WorkingDirectory=/srv/liulianbot
+Environment=LIULIAN_LOG_REDIRECT=1
+ExecStart=/srv/liulianbot/bin/liulianbot -root /srv/liulianbot run
+Restart=always
+RestartSec=10
+TimeoutStopSec=45
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/liulianbot
+
+[Install]
+WantedBy=multi-user.target

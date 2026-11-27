@@ -1,0 +1,546 @@
+[
+  {
+    "command": "announce",
+    "command_type": "guild_admin",
+    "usage": "",
+    "source": "override",
+    "options": [
+      {
+        "name": "content",
+        "type": "str",
+        "required": true,
+        "description": "公告內容",
+        "description_en": "Announcement text",
+        "choices": null
+      },
+      {
+        "name": "channel",
+        "type": "text_channel",
+        "required": false,
+        "description": "發送頻道",
+        "description_en": "Channel for the announcement",
+        "choices": null
+      }
+    ]
+  },
+  {
+    "command": "removeprivatevoice",
+    "command_type": "guild_admin",
+    "usage": "Usage: >removeprivatevoice",
+    "source": "heuristic",
+    "options": []
+  },
+  {
+    "command": "removeselfrole",
+    "command_type": "guild_admin",
+    "usage": "",
+    "source": "override",
+    "options": [
+      {
+        "name": "role",
+        "type": "role",
+        "required": true,
+        "description": "自助身份組",
+        "description_en": "Self-assignable role",
+        "choices": null
+      }
+    ]
+  },
+  {
+    "command": "setlang",
+    "command_type": "guild_admin",
+    "usage": "",
+    "source": "override",
+    "options": [
+      {
+        "name": "lang",
+        "type": "str",
+        "required": true,
+        "description": "語言代碼",
+        "description_en": "Language code",
+        "choices": [
+          "en",
+          "zh_TW"
+        ]
+      }
+    ]
+  },
+  {
+    "command": "setlogchannel",
+    "command_type": "guild_admin",
+    "usage": "",
+    "source": "override",
+    "options": [
+      {
+        "name": "log_type",
+        "type": "str",
+        "required": true,
+        "description": "記錄類別",
+        "description_en": "Log category",
+        "choices": [
+          "all",
+          "useraction",
+          "voiceaction",
+          "groupaction",
+          "messageaction",
+          "channelaction",
+          "roleaction"
+        ]
+      },
+      {
+        "name": "channel",
+        "type": "text_channel",
+        "required": true,
+        "description": "記錄頻道",
+        "description_en": "Channel for the log",
+        "choices": null
+      }
+    ]
+  },
+  {
+    "command": "setprivatevoice",
+    "command_type": "guild_admin",
+    "usage": "Usage: >setprivatevoice <channel_id or channel_mention>",
+    "source": "override",
+    "options": [
+      {
+        "name": "channel",
+        "type": "voice_channel",
+        "required": false,
+        "description": "設定為觸發私人語音的語音頻道；留空則顯示目前狀態",
+        "description_en": "Voice channel that creates private rooms. Omit to show the current setting.",
+        "choices": null
+      }
+    ]
+  },
+  {
+    "command": "setrollerchannel",
+    "command_type": "guild_admin",
+    "usage": "",
+    "source": "override",
+    "options": [
+      {
+        "name": "channel",
+        "type": "text_channel",
+        "required": true,
+        "description": "允許使用 roller 的頻道",
+        "description_en": "Channel for the roller",
+        "choices": null
+      },
+      {
+        "name": "mode",
+        "type": "str",
+        "required": false,
+        "description": "結果發送模式",
+        "description_en": "Where to send roll results",
+        "choices": [
+          "dm",
+          "channel"
+        ]
+      }
+    ]
+  },
+  {
+    "command": "setrollermode",
+    "command_type": "guild_admin",
+    "usage": "",
+    "source": "override",
+    "options": [
+      {
+        "name": "mode",
+        "type": "str",
+        "required": true,
+        "description": "結果發送模式",
+        "description_en": "Where to send roll results",
+        "choices": [
+          "dm",
+          "channel"
+        ]
+      }
+    ]
+  },
+  {
+    "command": "setselfrole",
+    "command_type": "guild_admin",
+    "usage": "",
+    "source": "override",
+    "options": [
+      {
+        "name": "role",
+        "type": "role",
+        "required": true,
+        "description": "自助身份組",
+        "description_en": "Self-assignable role",
+        "choices": null
+      }
+    ]
+  },
+  {
+    "command": "setupcheck",
+    "command_type": "guild_admin",
+    "usage": "",
+    "source": "heuristic",
+    "options": []
+  },
+  {
+    "command": "setupvoice",
+    "command_type": "guild_admin",
+    "usage": "用法: >setupvoice",
+    "source": "heuristic",
+    "options": []
+  },
+  {
+    "command": "addguildadmin",
+    "command_type": "guild_owner",
+    "usage": "Usage: >addguildadmin @user or >addguildadmin user_id",
+    "source": "override",
+    "options": [
+      {
+        "name": "user",
+        "type": "user",
+        "required": true,
+        "description": "要加入伺服器管理員的使用者",
+        "description_en": "User to add as a guild admin",
+        "choices": null
+      }
+    ]
+  },
+  {
+    "command": "guildpermissions",
+    "command_type": "guild_owner",
+    "usage": "Usage: >guildpermissions",
+    "source": "heuristic",
+    "options": []
+  },
+  {
+    "command": "removeguildadmin",
+    "command_type": "guild_owner",
+    "usage": "Usage: >removeguildadmin @user or >removeguildadmin user_id",
+    "source": "override",
+    "options": [
+      {
+        "name": "user",
+        "type": "user",
+        "required": true,
+        "description": "要移除伺服器管理員的使用者",
+        "description_en": "User to remove as a guild admin",
+        "choices": null
+      }
+    ]
+  },
+  {
+    "command": "addadmin",
+    "command_type": "owner",
+    "usage": "Usage: >addadmin @user or >addadmin user_id",
+    "source": "override",
+    "options": [
+      {
+        "name": "user",
+        "type": "user",
+        "required": true,
+        "description": "要加入 bot admin 的使用者",
+        "description_en": "User to add as a bot admin",
+        "choices": null
+      }
+    ]
+  },
+  {
+    "command": "getinfo",
+    "command_type": "owner",
+    "usage": "",
+    "source": "heuristic",
+    "options": []
+  },
+  {
+    "command": "getserverlist",
+    "command_type": "owner",
+    "usage": "Usage: >getserverlist",
+    "source": "heuristic",
+    "options": []
+  },
+  {
+    "command": "r6update",
+    "command_type": "owner",
+    "usage": "Usage: >r6update",
+    "source": "heuristic",
+    "options": []
+  },
+  {
+    "command": "removeadmin",
+    "command_type": "owner",
+    "usage": "Usage: >removeadmin @user or >removeadmin user_id",
+    "source": "override",
+    "options": [
+      {
+        "name": "user",
+        "type": "user",
+        "required": true,
+        "description": "要移除的管理員",
+        "description_en": "Bot admin to remove",
+        "choices": null
+      }
+    ]
+  },
+  {
+    "command": "update",
+    "command_type": "owner",
+    "usage": "Usage: >update",
+    "source": "heuristic",
+    "options": []
+  },
+  {
+    "command": "eventjoin",
+    "command_type": "user",
+    "usage": "",
+    "source": "override",
+    "options": [
+      {
+        "name": "event_id",
+        "type": "int",
+        "required": true,
+        "description": "活動 ID",
+        "description_en": "Event ID",
+        "choices": null
+      }
+    ]
+  },
+  {
+    "command": "eventleave",
+    "command_type": "user",
+    "usage": "",
+    "source": "override",
+    "options": [
+      {
+        "name": "event_id",
+        "type": "int",
+        "required": true,
+        "description": "活動 ID",
+        "description_en": "Event ID",
+        "choices": null
+      }
+    ]
+  },
+  {
+    "command": "events",
+    "command_type": "user",
+    "usage": "",
+    "source": "override",
+    "options": [
+      {
+        "name": "page",
+        "type": "int",
+        "required": false,
+        "description": "頁碼",
+        "description_en": "Page number",
+        "choices": null
+      }
+    ]
+  },
+  {
+    "command": "eventteams",
+    "command_type": "user",
+    "usage": "",
+    "source": "override",
+    "options": [
+      {
+        "name": "event_id",
+        "type": "int",
+        "required": true,
+        "description": "活動 ID",
+        "description_en": "Event ID",
+        "choices": null
+      }
+    ]
+  },
+  {
+    "command": "getlang",
+    "command_type": "user",
+    "usage": "",
+    "source": "heuristic",
+    "options": []
+  },
+  {
+    "command": "getr6mapinfo",
+    "command_type": "user",
+    "usage": "",
+    "source": "override",
+    "options": [
+      {
+        "name": "map_name",
+        "type": "str",
+        "required": true,
+        "description": "地圖名稱",
+        "description_en": "Map name",
+        "choices": null
+      }
+    ]
+  },
+  {
+    "command": "help",
+    "command_type": "user",
+    "usage": "用法：>help 或 >help 指令名稱",
+    "source": "override",
+    "options": [
+      {
+        "name": "command",
+        "type": "str",
+        "required": false,
+        "description": "要查詢的指令名稱",
+        "description_en": "Command to look up",
+        "choices": null
+      }
+    ]
+  },
+  {
+    "command": "link",
+    "command_type": "user",
+    "usage": "",
+    "source": "override",
+    "options": [
+      {
+        "name": "code",
+        "type": "str",
+        "required": true,
+        "description": "網站連結代碼",
+        "description_en": "Link code from your website account",
+        "choices": null
+      }
+    ]
+  },
+  {
+    "command": "listguildadmins",
+    "command_type": "user",
+    "usage": "用法: >listguildadmins",
+    "source": "heuristic",
+    "options": []
+  },
+  {
+    "command": "mapveto",
+    "command_type": "user",
+    "usage": "",
+    "source": "override",
+    "options": [
+      {
+        "name": "captain_a",
+        "type": "user",
+        "required": true,
+        "description": "先手隊長",
+        "description_en": "First captain",
+        "choices": null
+      },
+      {
+        "name": "captain_b",
+        "type": "user",
+        "required": true,
+        "description": "後手隊長",
+        "description_en": "Second captain",
+        "choices": null
+      },
+      {
+        "name": "playlist",
+        "type": "str",
+        "required": true,
+        "description": "地圖模式",
+        "description_en": "Map playlist",
+        "choices": [
+          "Ranked",
+          "Unranked",
+          "Quick Match",
+          "Team Deathmatch"
+        ]
+      }
+    ]
+  },
+  {
+    "command": "mypermissions",
+    "command_type": "user",
+    "usage": "用法: >mypermissions",
+    "source": "heuristic",
+    "options": []
+  },
+  {
+    "command": "r6maproll",
+    "command_type": "user",
+    "usage": "",
+    "source": "heuristic",
+    "options": []
+  },
+  {
+    "command": "r6opsroll",
+    "command_type": "user",
+    "usage": "",
+    "source": "override",
+    "options": [
+      {
+        "name": "side",
+        "type": "str",
+        "required": false,
+        "description": "進攻/防守（可留空隨機）",
+        "description_en": "Attacker or defender. Omit for either side.",
+        "choices": [
+          "att",
+          "def"
+        ]
+      }
+    ]
+  },
+  {
+    "command": "role",
+    "command_type": "user",
+    "usage": "",
+    "source": "override",
+    "options": [
+      {
+        "name": "role_id",
+        "type": "str",
+        "required": true,
+        "description": "身份組 ID",
+        "description_en": "Role ID",
+        "choices": null
+      }
+    ]
+  },
+  {
+    "command": "roles",
+    "command_type": "user",
+    "usage": "",
+    "source": "heuristic",
+    "options": []
+  },
+  {
+    "command": "roller",
+    "command_type": "user",
+    "usage": "",
+    "source": "override",
+    "options": [
+      {
+        "name": "target",
+        "type": "str",
+        "required": false,
+        "description": "直接執行 roll (att/def/map) 或留空開啟選單",
+        "description_en": "Roll att, def or map. Omit to show the buttons.",
+        "choices": [
+          "att",
+          "def",
+          "map"
+        ]
+      }
+    ]
+  },
+  {
+    "command": "transfervoice",
+    "command_type": "user",
+    "usage": "Usage: >transfervoice @user",
+    "source": "override",
+    "options": [
+      {
+        "name": "user",
+        "type": "user",
+        "required": true,
+        "description": "要接受私人語音頻道擁有權的使用者",
+        "description_en": "Member who will own the private voice channel",
+        "choices": null
+      }
+    ]
+  }
+]
