@@ -1,0 +1,39 @@
+# Using LiuLianBot in Discord
+
+[Project home](../README.md) · [繁體中文（香港）](discord_HK.md)
+
+`/help` and `>help` show the available commands. The default text prefix is `>`. Slash and prefix commands use the same handlers. A guild admin can set the server language with `/setlang` (`en` or `zh_TW`). The command reference lists every option and groups commands by the access they require. [Command arguments by permission](../discord-part/tools/interaction_args.md)
+
+## Set up a guild
+
+- Use `/setrollerchannel` to choose where members roll maps and operators. `/setrollermode` selects whether results appear in the channel or by DM.
+- Use `/setupvoice` to see the current trigger and available voice channels, then choose a channel with `/setprivatevoice`. Joining the trigger opens a temporary voice channel. Its owner can transfer it with `/transfervoice`. The bot removes empty temporary channels.
+- Use `/setselfrole` to offer a role to members. Members can list these with `/roles` and select one with `/role`. Run `/setupcheck` to check log targets, voice permissions and role hierarchy.
+
+## Send guild events to a log channel
+
+A guild admin can run `>setlogchannel all #mod-log` after choosing a destination channel. Set a category such as `channelaction` to give it a separate destination. Grant the bot **View Audit Log** to identify the moderator behind role, channel or permission changes, member moderation, server edits and forced voice moves. If Discord publishes the audit entry late, the bot retries for about five seconds, then records an unknown actor if it still cannot find a match.
+
+Edited-message records link to the original message. Deleted-message records show cached attachment names and URLs. Bulk deletions show up to 20 cached previews and the number omitted. Join and leave records include the guild member count after the event. To record bot login and command outcomes in the service log, set `logging_level` to `INFO`. [Bot settings](source-install.md#discord-settings)
+
+## Run an event or map veto
+
+1. Use `/link` with the eight-character code from your website account. Browse the guild’s upcoming events with `/events` and its optional page number.
+2. Use the event ID with `/eventjoin`, `/eventleave` or `/eventteams`. When an event fills up, new registrations enter a waitlist. If someone gives up a seat, the first person in the queue gets it automatically. A member with a linked Discord account gets a promotion DM. The website, Android app and bot share the registration status.
+3. For map selection, run `/mapveto` with two captains and a playlist. Starting with the first captain, they take turns banning from five maps until one remains. The veto expires after five minutes of inactivity.
+
+If a scheduled announcement is marked `review`, check the destination channel in Discord before confirming delivery or rescheduling in the website or Android admin panel.
+
+## Refresh Rainbow Six Siege data
+
+The bot loads each validated dataset from `shared/r6/runtime/` first. It falls back to the bundled `maplist.json` or `operatorlist.json` in `shared/r6/` if that runtime file is missing or invalid. When migrating an installation that edited the tracked files, copy the versions you want to keep into `shared/r6/runtime/`.
+
+The owner command `>r6update` refreshes both datasets from Ubisoft and applies valid downloads immediately. From a source checkout, run `./build/liulianbot r6 all` and restart the bot to load the result. To refresh just one dataset, replace `all` with `maps` or `operators`.
+
+## Regenerate the command reference
+
+After editing the slash command options, regenerate the reference from the repository root. [Command catalogue](../discord-part/tools/interaction_args.json)
+
+```sh
+go run ./discord-part/cmd/liulianbot commands > discord-part/tools/interaction_args.md
+```

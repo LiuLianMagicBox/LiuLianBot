@@ -1,5 +1,9 @@
 # Patch notes
 
+## Documentation (2026-11-28)
+
+- Shortened the English and Hong Kong Chinese quick starts. Source installation, Discord operations and OpenWrt now have dedicated guides. The Android setup links to a separate API reference. [Project guide](README.md)
+
 ## Repository publication (2026-11-28)
 
 - Removed deployment-specific addresses, storage layouts and account identifiers from the distribution. The Android client now asks for an HTTPS server on first launch.

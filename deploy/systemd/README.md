@@ -1,23 +1,35 @@
-# Debian / systemd deployment
+# Run LiuLianBot as a Debian systemd service
 
-The example unit runs the bot under a dedicated `liulianbot` account.
-Runtime files are in `/srv/liulianbot`, with the executable at `bin/liulianbot`,
-Discord settings at `discord-part/config.json`, database settings at
-`shared/database/config.json`, and downloaded R6 data under `shared/r6/runtime`.
-Keep the source checkout separate from the runtime.
-The Discord source updater requires a Git checkout and Go toolchain and is not
-available in this binary-only runtime. Build and install a verified release to
-update it, preserving both private configuration files and R6 runtime data.
+[Project home](../../README.md) · [Example systemd unit](liulianbot.service)
 
-Configure the database host and port in the private database configuration. Start the companion website and let it apply the shared schema migrations before starting the bot. Stop the previous bot instance during a migration so only one instance delivers announcements.
+The unit runs `/srv/liulianbot/bin/liulianbot` as the `liulianbot` user. It starts at boot, restarts after failures and sends output to the system journal. Git and the Go toolchain are needed on the build host. [Source installation and release verification](../../docs/source-install.md)
 
-Install the service after creating the service account and copying the runtime:
+## Prepare the runtime
+
+From the root of a verified checkout, run `bash start.sh build` as the build user. Prepare `discord-part/config.json` and `shared/database/config.json` for this deployment. Point the database config at the website’s MySQL 8 database and let `LiuLianWEB` apply migration `029` before starting the bot. [Configuration](../../README.md#start-the-bot-on-linux)
+
+For a first installation, run the following as root from the same checkout. Keep the checkout separate from `/srv/liulianbot`.
 
 ```sh
-install -m 644 liulianbot.service /etc/systemd/system/liulianbot.service
-chown -R liulianbot:liulianbot /srv/liulianbot
-chmod 700 /srv/liulianbot/discord-part /srv/liulianbot/shared/database
-chmod 600 /srv/liulianbot/discord-part/config.json /srv/liulianbot/shared/database/config.json
+runtime=/srv/liulianbot
+id -u liulianbot >/dev/null 2>&1 || adduser --system --group --no-create-home --home "$runtime" liulianbot
+install -d -m 0755 "$runtime/bin" "$runtime/shared/r6"
+install -d -o liulianbot -g liulianbot -m 0700 "$runtime/discord-part" "$runtime/shared/r6/runtime"
+install -d -o root -g liulianbot -m 0750 "$runtime/shared/database"
+install -m 0755 build/liulianbot "$runtime/bin/liulianbot"
+install -m 0644 shared/r6/maplist.json shared/r6/operatorlist.json "$runtime/shared/r6/"
+install -o liulianbot -g liulianbot -m 0600 discord-part/config.json "$runtime/discord-part/config.json"
+install -o root -g liulianbot -m 0640 shared/database/config.json "$runtime/shared/database/config.json"
+```
+
+If the website manages guild settings, give its designated `GUILD_CONFIG_WRITER` and the bot access to the same writable Discord configuration directory. Permissions must allow both services to read the replacement file after a settings update.
+
+## Enable the service
+
+Stop any earlier bot instance before starting this one so only one instance delivers announcements. Run as root from the repository root.
+
+```sh
+install -m 0644 deploy/systemd/liulianbot.service /etc/systemd/system/liulianbot.service
 systemctl daemon-reload
 systemd-analyze verify /etc/systemd/system/liulianbot.service
 systemctl enable --now liulianbot
@@ -25,10 +37,8 @@ systemctl status liulianbot
 journalctl -u liulianbot -n 50 --no-pager
 ```
 
-If the website manages guild settings, mount the Discord configuration directory read/write so its single
-`GUILD_CONFIG_WRITER` can publish guild-language changes. The shared directory
-must remain accessible to both services after atomic configuration replacement.
-The systemd service restarts the bot after failures and at boot. Database or
-network startup failures are retried; logs go to the system journal.
+## Upgrade or roll back
 
-To roll back after a migration, stop the new instance and back up its current data. Restore or synchronize any new writes before starting the previous instance.
+Build the verified revision in the source checkout. Stop the service with `systemctl stop liulianbot`, install the new executable and bundled R6 JSON files, then run `systemctl start liulianbot`. Keep the two live configuration files and downloaded `shared/r6/runtime/` data. The Discord `>update` command applies to source checkouts.
+
+For a rollback, stop the service and back up current data. Reconcile any writes since the migration before restarting the previous verified version.
