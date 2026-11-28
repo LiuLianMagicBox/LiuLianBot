@@ -2,6 +2,7 @@
 
 ## LiuLianToolBox（2026-11-28）
 
+- 更新官方 HTTPS 入口嘅桌面連結說明，Windows 用戶只需輸入官方 LiuLian 機器人發出嘅代碼。
 - 標準 Bot 會註冊 `/toolbox` 的六個子指令，支援裝置連結、鬧鐘、閒置聯絡及留言回條。`/help` 同指令參考共用同一份定義。
 - 裝置連結碼只有發出指令嘅人睇到，限用一次，五分鐘有效。桌面 API 預設只監聽回環位址，可另行設定帳戶權限及 MailServer。[ToolBox 設定](docs/discord_HK.md#liuliantoolbox)
 

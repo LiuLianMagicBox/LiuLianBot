@@ -6,9 +6,9 @@
 
 ## LiuLianToolBox
 
-用 `/toolbox link` 取得只有你睇到嘅一次性連結碼，五分鐘內將代碼同服務網址填入桌面程式嘅「Discord 機器人設定」。`/toolbox unlink` 可以撤銷自己一部裝置。`/toolbox alarm` 設定電腦鬧鐘，`contact`、`message` 同 `receipt` 分別用嚟查詢閒置回覆、留言及查看回條。喺 `/help` 嘅 `command` 選項填入 `toolbox`，可以查到每項指令嘅參數。
+喺 Discord 揀官方 **LiuLian** 機器人嘅 `/toolbox link`，取得只有你睇到嘅一次性連結碼。五分鐘內將代碼填入桌面程式嘅「Discord 機器人設定」就可以，程式只會連到官方服務。`/toolbox unlink` 可以撤銷自己一部裝置。`/toolbox alarm` 設定電腦鬧鐘，`contact`、`message` 同 `receipt` 分別用嚟查詢閒置回覆、留言及查看回條。喺 `/help` 嘅 `command` 選項填入 `toolbox`，可以查到每項指令嘅參數。
 
-標準 Bot 會喺登入 Discord 後註冊指令，桌面 API 預設監聽 `127.0.0.1:48750`。管理員要將桌面用嘅 HTTPS 服務網址轉發到呢個位址。預設狀態檔係 `discord-part/toolbox-state.json`。要更改監聽埠或啟用個別帳戶嘅閒置回覆及留言箱，可以將範本複製為 `discord-part/toolbox.json`，亦可以用 `LIULIAN_TOOLBOX_CONFIG` 指定私人設定檔。新增設定檔或更改監聽埠後請重啟 Bot。[設定範本](../discord-part/toolbox.example.json) · [桌面、權限及 MailServer 設定](https://github.com/LiuLianMagicBox/LiuLianToolBox/blob/main/integrations/liulianbot/README.md)
+標準 Bot 會喺登入 Discord 後註冊指令，桌面 API 預設監聽 `127.0.0.1:48750`。官方入口會將 `https://www.liulian.dev/toolbox/v1/` 嘅桌面請求轉發到 Bot。預設狀態檔係 `discord-part/toolbox-state.json`。要更改監聽埠或啟用個別帳戶嘅閒置回覆及留言箱，可以將範本複製為 `discord-part/toolbox.json`，亦可以用 `LIULIAN_TOOLBOX_CONFIG` 指定私人設定檔。新增設定檔或更改監聽埠後請重啟 Bot。[設定範本](../discord-part/toolbox.example.json) · [桌面、權限及 MailServer 設定](https://github.com/LiuLianMagicBox/LiuLianToolBox/blob/main/integrations/liulianbot/README.md)
 
 ## 設定伺服器
 

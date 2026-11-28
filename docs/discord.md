@@ -6,9 +6,9 @@
 
 ## LiuLianToolBox
 
-Run `/toolbox link` for a private, single-use code and enter it within five minutes in the desktop app's Discord Bot Config with the service URL. Use `/toolbox unlink` to revoke one of your PCs and `/toolbox alarm` to schedule an alarm. The `contact`, `message` and `receipt` subcommands handle idle replies and mailbox delivery. Choose `toolbox` as the `command` argument to `/help` to see the syntax for all six.
+Run `/toolbox link` with the official **LiuLian** bot for a private, single-use code. Enter the code within five minutes in the desktop app's Discord Bot Config. The app connects only to the official service. Use `/toolbox unlink` to revoke one of your PCs and `/toolbox alarm` to schedule an alarm. The `contact`, `message` and `receipt` subcommands handle idle replies and mailbox delivery. Choose `toolbox` as the `command` argument to `/help` to see the syntax for all six.
 
-The standard bot registers the group on Discord login. Its desktop API listens on `127.0.0.1:48750` by default. Point the desktop clients' HTTPS reverse proxy at that listener. Device state defaults to `discord-part/toolbox-state.json`. To change the listener or grant idle and mailbox access to specific accounts, copy the template to `discord-part/toolbox.json` or set `LIULIAN_TOOLBOX_CONFIG` to a private config file. Restart the bot after adding the file or changing the listener. [Template](../discord-part/toolbox.example.json) · [Desktop, account grants and MailServer](https://github.com/LiuLianMagicBox/LiuLianToolBox/blob/main/integrations/liulianbot/README.md)
+The standard bot registers the group on Discord login. Its desktop API listens on `127.0.0.1:48750` by default. The official gateway forwards desktop requests from `https://www.liulian.dev/toolbox/v1/` to the bot. Device state defaults to `discord-part/toolbox-state.json`. To change the listener or grant idle and mailbox access to specific accounts, copy the template to `discord-part/toolbox.json` or set `LIULIAN_TOOLBOX_CONFIG` to a private config file. Restart the bot after adding the file or changing the listener. [Template](../discord-part/toolbox.example.json) · [Desktop, account grants and MailServer](https://github.com/LiuLianMagicBox/LiuLianToolBox/blob/main/integrations/liulianbot/README.md)
 
 ## Set up a guild
 

@@ -2,6 +2,7 @@
 
 ## LiuLianToolBox (2026-11-28)
 
+- Updated the desktop linking guide for the official HTTPS gateway. Windows users enter only the code from the official LiuLian bot.
 - The standard bot now registers `/toolbox` with six subcommands for linking devices, alarms, contact and mailbox receipts. The same catalogue feeds Discord registration, `/help` and the generated command reference.
 - Device link codes are private, single-use and valid for five minutes. The desktop API starts on loopback by default. Account grants and MailServer delivery are configurable. [ToolBox setup](docs/discord.md#liuliantoolbox)
 
