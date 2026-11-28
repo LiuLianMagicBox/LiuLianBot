@@ -1,5 +1,9 @@
 # 完整更新紀錄
 
+## ToolBox 留言箱驗證（2026-11-29）
+
+- 留言箱收件人須喺桌面設定驗證自己嘅 `@liulian.dev` 信箱，先可以透過電郵或 Discord 私訊收留言。現有授權不變；舊設定嘅電郵地址唔當作已驗證。
+
 ## Android 儲存庫拆分（2026-11-29）
 
 - 原生 Android App、Gradle wrapper、測試同 Android CI 已搬到獨立專案。喺 Android Studio 開啟新儲存庫根目錄就可以編譯。[LiuLianApps](https://github.com/LiuLianMagicBox/LiuLianApps)

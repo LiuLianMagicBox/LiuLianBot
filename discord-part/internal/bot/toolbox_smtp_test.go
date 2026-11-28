@@ -21,6 +21,11 @@ import (
 
 // The subprocess uses a private trust store on every platform, including Windows.
 func TestToolboxSMTPSession(t *testing.T) {
+	envelopes := []tbEnvelope{
+		{"email", "owner@example.invalid", strings.Repeat("a", 20), strings.Repeat("b", 48), "Discord 1\n\n留言"},
+		{"dm", "owner@example.invalid", strings.Repeat("a", 20), strings.Repeat("b", 48), "Discord 1\n\n留言"},
+		{Route: "verify", To: "owner@liulian.dev", Body: "123456\n\nVerify your LiuLianToolBox mailbox."},
+	}
 	if port := os.Getenv("TOOLBOX_TEST_SMTP_PORT"); port != "" {
 		raw, err := os.ReadFile(os.Getenv("TOOLBOX_TEST_SMTP_CA"))
 		roots := x509.NewCertPool()
@@ -33,9 +38,8 @@ func TestToolboxSMTPSession(t *testing.T) {
 		cfg.SMTP.Port, _ = strconv.Atoi(port)
 		cfg.SMTP.From = "relay@example.invalid"
 		cfg.SMTP.Username = cfg.SMTP.From
-		for _, route := range []string{"email", "dm"} {
-			m := tbEnvelope{route, "owner@example.invalid", strings.Repeat("a", 20), strings.Repeat("b", 48), "Discord 1\n\n留言"}
-			if err := tbSMTP(t.Context(), cfg, m); err != nil {
+		for _, envelope := range envelopes {
+			if err := tbSMTP(t.Context(), cfg, envelope); err != nil {
 				t.Fatal(err)
 			}
 		}
@@ -61,7 +65,8 @@ func TestToolboxSMTPSession(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer func() { _ = cmd.Process.Kill() }()
-	for _, route := range []string{"email", "dm"} {
+	for _, envelope := range envelopes {
+		route := envelope.Route
 		conn, err := listener.Accept()
 		if err != nil {
 			t.Fatal(err)
@@ -90,10 +95,13 @@ func TestToolboxSMTPSession(t *testing.T) {
 		answer("235 authenticated")
 		from := expect("MAIL FROM:<relay@example.invalid>")
 		answer("250 accepted")
-		to := expect("RCPT TO:<owner@example.invalid>")
+		to := expect("RCPT TO:<" + envelope.To + ">")
 		answer("250 accepted")
 		if (route == "email") != strings.Contains(from, "ENVID=") || (route == "email") != strings.Contains(to, "NOTIFY=SUCCESS,FAILURE,DELAY") {
 			t.Fatal("DSN negotiation", from, to)
+		}
+		if route == "verify" && (from != "MAIL FROM:<relay@example.invalid>" || to != "RCPT TO:<"+envelope.To+">") {
+			t.Fatal("verification used delivery report envelope parameters", from, to)
 		}
 		expect("DATA")
 		answer("354 enter message")
@@ -102,11 +110,14 @@ func TestToolboxSMTPSession(t *testing.T) {
 			t.Fatal(err)
 		}
 		body, err := io.ReadAll(base64.NewDecoder(base64.StdEncoding, msg.Body))
-		if err != nil || string(body) != "Discord 1\n\n留言" {
+		if err != nil || string(body) != envelope.Body {
 			t.Fatal("changed SMTP payload", err)
 		}
 		if (route == "dm") != (msg.Header.Get("X-ToolBox-Proof") != "") {
 			t.Fatal("wrong relay proof")
+		}
+		if route == "verify" && (msg.Header.Get("Subject") != "LiuLianToolBox mailbox verification" || msg.Header.Get("X-ToolBox-ID") != "") {
+			t.Fatal("wrong verification headers")
 		}
 		answer("250 queued")
 		peer.Close()

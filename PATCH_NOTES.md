@@ -1,5 +1,9 @@
 # Patch notes
 
+## ToolBox mailbox verification (2026-11-29)
+
+- Mailbox recipients now verify a `@liulian.dev` address from the desktop settings before receiving mail or Discord DMs. Existing grants remain in place; an old grant address does not establish inbox ownership.
+
 ## Android repository split (2026-11-29)
 
 - Moved the native Android app, Gradle wrapper, tests and Android CI to a standalone project. Open the new repository root in Android Studio to build the app. [LiuLianApps](https://github.com/LiuLianMagicBox/LiuLianApps)

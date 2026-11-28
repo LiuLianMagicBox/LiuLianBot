@@ -10,6 +10,8 @@ Run `/toolbox link` with the official **LiuLian** bot for a private, single-use 
 
 The standard bot registers the group on Discord login. Its desktop API listens on `127.0.0.1:48750` by default. The official gateway forwards desktop requests from `https://www.liulian.dev/toolbox/v1/` to the bot. Device state defaults to `discord-part/toolbox-state.json`. To change the listener or grant idle and mailbox access to specific accounts, copy the template to `discord-part/toolbox.json` or set `LIULIAN_TOOLBOX_CONFIG` to a private config file. Restart the bot after adding the file or changing the listener. [Template](../discord-part/toolbox.example.json) · [Desktop, account grants and MailServer](https://github.com/LiuLianMagicBox/LiuLianToolBox/blob/main/integrations/liulianbot/README.md)
 
+Mailbox recipients need an account at [LiuLian Mail](https://mail.ttvliulian.com/). In the desktop mailbox settings, enter your `@liulian.dev` address, request a code and save the code from your inbox. Both email and Discord DM delivery require verification, including after upgrading from an administrator-configured email address. Configure SMTP before enabling this feature; the desktop app never needs a mail password.
+
 ## Set up a guild
 
 - Use `/setrollerchannel` to choose where members roll maps and operators. `/setrollermode` selects whether results appear in the channel or by DM.
