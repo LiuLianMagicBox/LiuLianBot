@@ -4,7 +4,7 @@
 
 LiuLianBot 係為《彩虹六號：圍攻》社群而設嘅 Discord 機械人，支援活動報名同候補、隊長輪流禁圖、臨時語音頻道、自助身份組同伺服器事件記錄。Bot 用 Go 同 [DiscordGo](https://github.com/bwmarrin/discordgo/tree/v0.29.0) 開發。
 
-呢個儲存庫亦包含原生 Android App。Bot 同配套網站 `LiuLianWEB` 共用 MySQL 8 資料庫，Android App 就透過 HTTPS 連去網站。
+Bot 同配套網站 `LiuLianWEB` 共用 MySQL 8 資料庫。原生 Android App 由 `LiuLianApps` 儲存庫維護，透過 HTTPS 連去網站。
 
 ## 喺 Linux 啟動 Bot
 
@@ -39,7 +39,7 @@ LiuLianBot 係為《彩虹六號：圍攻》社群而設嘅 Discord 機械人，
 | 喺路由器或 Debian 主機安裝服務 | [OpenWrt 部署](deploy/openwrt/README_HK.md) · [Debian / systemd 部署（英文）](deploy/systemd/README.md) |
 | 設定伺服器日誌、舉辦活動或更新 R6 資料 | [Discord 操作](docs/discord_HK.md) · [按權限查閱指令參數](discord-part/tools/interaction_args.md) |
 | 設定 Bot 同網站共用嘅 MySQL 資料庫 | [共用資料庫設定](shared/database/README.md) |
-| 連接或編譯 Android App | [Android 設定](android-part/README.md) |
+| 連接或編譯 Android App | [Android 設定](https://github.com/LiuLianMagicBox/LiuLianApps) |
 
 [更新紀錄](patch-note.md) · [私隱政策](PRIVACY_POLICY.md) · [服務條款](TERMS_OF_SERVICE.md)
 

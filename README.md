@@ -4,7 +4,7 @@
 
 LiuLianBot is a Discord bot for Rainbow Six Siege communities. It handles event sign-ups and waitlists, map vetoes, temporary voice channels, self-assignable roles and guild audit logs. The bot is written in Go with [DiscordGo](https://github.com/bwmarrin/discordgo/tree/v0.29.0).
 
-This repository also contains a native Android client. The bot and the companion `LiuLianWEB` website share a MySQL 8 database. The Android app connects to the website over HTTPS.
+The bot and the companion `LiuLianWEB` website share a MySQL 8 database. The native Android client lives in `LiuLianApps` and connects to the website over HTTPS.
 
 ## Start the bot on Linux
 
@@ -39,7 +39,7 @@ To link a Windows PC, run `/toolbox link` with the official **LiuLian** bot and 
 | Install a service on a router or Debian host | [OpenWrt](deploy/openwrt/README.md) · [Debian / systemd](deploy/systemd/README.md) |
 | Set up guild logging, run an event or refresh R6 data | [Discord operations](docs/discord.md) · [Command arguments by permission](discord-part/tools/interaction_args.md) |
 | Connect the bot and website to MySQL | [Shared database setup (繁體中文)](shared/database/README.md) |
-| Connect or build the Android app | [Android setup (繁體中文)](android-part/README.md) |
+| Connect or build the Android app | [Android setup (繁體中文)](https://github.com/LiuLianMagicBox/LiuLianApps) |
 
 [Release notes](PATCH_NOTES.md) · [Privacy policy](PRIVACY_POLICY.md) · [Terms of service](TERMS_OF_SERVICE.md)
 

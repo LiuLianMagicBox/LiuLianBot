@@ -1,5 +1,9 @@
 # Patch notes
 
+## Android repository split (2026-11-29)
+
+- Moved the native Android app, Gradle wrapper, tests and Android CI to a standalone project. Open the new repository root in Android Studio to build the app. [LiuLianApps](https://github.com/LiuLianMagicBox/LiuLianApps)
+
 ## LiuLianToolBox (2026-11-28)
 
 - Updated the desktop linking guide for the official HTTPS gateway. Windows users enter only the code from the official LiuLian bot.

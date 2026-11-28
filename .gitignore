@@ -243,7 +243,7 @@ website-part/core.*
 # The generic `lib/` rule above must not hide the frontend browser libraries.
 !website-part/frontend/src/lib/
 
-# Android local SDK, IDE state and signing material
+# Private Android settings and signing keys left in checkouts from before the app split
 android-part/.gradle/
 android-part/.idea/
 android-part/local.properties

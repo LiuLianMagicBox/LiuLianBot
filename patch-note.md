@@ -1,5 +1,9 @@
 # 完整更新紀錄
 
+## Android 儲存庫拆分（2026-11-29）
+
+- 原生 Android App、Gradle wrapper、測試同 Android CI 已搬到獨立專案。喺 Android Studio 開啟新儲存庫根目錄就可以編譯。[LiuLianApps](https://github.com/LiuLianMagicBox/LiuLianApps)
+
 ## LiuLianToolBox（2026-11-28）
 
 - 更新官方 HTTPS 入口嘅桌面連結說明，Windows 用戶只需輸入官方 LiuLian 機器人發出嘅代碼。
