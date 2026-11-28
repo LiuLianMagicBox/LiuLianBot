@@ -87,6 +87,7 @@ func (b *Bot) initToolbox(root string) error {
 		return err
 	}
 	b.toolbox = s
+	b.S.AddHandler(b.toolboxVoiceStateUpdate)
 	return nil
 }
 

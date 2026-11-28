@@ -8,6 +8,8 @@
 
 喺 Discord 揀官方 **LiuLian** 機器人嘅 `/toolbox link`，取得只有你睇到嘅一次性連結碼。五分鐘內將代碼填入桌面程式嘅「Discord 機器人設定」就可以，程式只會連到官方服務。`/toolbox unlink` 可以撤銷自己一部裝置。`/toolbox alarm` 設定電腦鬧鐘，`contact`、`message` 同 `receipt` 分別用嚟查詢閒置回覆、留言及查看回條。喺 `/help` 嘅 `command` 選項填入 `toolbox`，可以查到每項指令嘅參數。
 
+啟用閒置回覆後，有人加入或移入閒置使用者所在嘅語音頻道，Bot 就會私訊入頻成員，送出已設定嘅回覆。Bot 只須喺同一個伺服器，唔需要加入語音。同一段閒置期間，離開再加入唔會重收同一位使用者嘅通知。
+
 標準 Bot 會喺登入 Discord 後註冊指令，桌面 API 預設監聽 `127.0.0.1:48750`。官方入口會將 `https://www.liulian.dev/toolbox/v1/` 嘅桌面請求轉發到 Bot。預設狀態檔係 `discord-part/toolbox-state.json`。要更改監聽埠或啟用個別帳戶嘅閒置回覆及留言箱，可以將範本複製為 `discord-part/toolbox.json`，亦可以用 `LIULIAN_TOOLBOX_CONFIG` 指定私人設定檔。新增設定檔或更改監聽埠後請重啟 Bot。[設定範本](../discord-part/toolbox.example.json) · [桌面、權限及 MailServer 設定](https://github.com/LiuLianMagicBox/LiuLianToolBox/blob/main/integrations/liulianbot/README.md)
 
 留言箱收件人需要有 [LiuLian 郵件服務](https://mail.ttvliulian.com/)帳戶。喺桌面「留言箱設定」輸入自己嘅 `@liulian.dev` 地址，要求驗證碼，然後填入信箱收到嘅驗證碼並儲存。電郵同 Discord 私訊都要驗證，升級前由管理員設定嘅地址亦唔例外。管理員要先設好 SMTP；桌面程式唔需要用戶嘅信箱密碼。

@@ -1,5 +1,9 @@
 # Patch notes
 
+## ToolBox idle replies on voice joins (2026-11-29)
+
+- Members entering an idle ToolBox user's voice channel receive that user's configured reply by DM, at most once per recipient per idle period.
+
 ## ToolBox voice following (2026-11-29)
 
 - The authenticated desktop sync response includes the linked account's own Discord ID. ToolBox uses it to reject a mismatched desktop Discord session before selecting a voice channel.
