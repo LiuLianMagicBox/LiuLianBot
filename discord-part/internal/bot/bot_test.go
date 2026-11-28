@@ -116,7 +116,7 @@ func interaction(name, user string, opts ...*dg.ApplicationCommandInteractionDat
 func TestAllPrefixAndSlashEntrypoints(t *testing.T) {
 	b, f := setupBot(t, nil)
 	defer b.cancel()
-	if len(b.cat.list) != 37 || len(b.cat.commands("en")) != 37 {
+	if len(b.cat.list) != 38 || len(b.cat.commands("en")) != 38 {
 		t.Fatal("incorrect command count")
 	}
 	for _, spec := range b.cat.list {

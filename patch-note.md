@@ -1,5 +1,10 @@
 # 完整更新紀錄
 
+## LiuLianToolBox（2026-11-28）
+
+- 標準 Bot 會註冊 `/toolbox` 的六個子指令，支援裝置連結、鬧鐘、閒置聯絡及留言回條。`/help` 同指令參考共用同一份定義。
+- 裝置連結碼只有發出指令嘅人睇到，限用一次，五分鐘有效。桌面 API 預設只監聽回環位址，可另行設定帳戶權限及 MailServer。[ToolBox 設定](docs/discord_HK.md#liuliantoolbox)
+
 ## 文件整理（2026-11-28）
 
 - 精簡英文同香港繁中快速入門，將原始碼安裝、Discord 操作同 OpenWrt 部署拆成獨立指南。Android 設定亦加入獨立嘅 API 對照表。[專案指南](README_HK.md)

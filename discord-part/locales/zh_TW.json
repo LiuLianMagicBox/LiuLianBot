@@ -13,6 +13,8 @@
   "help_type_user": "一般使用者指令",
   "cmd_desc_mypermissions": "檢查您在此伺服器的權限等級。",
   "cmd_desc_listguildadmins": "列出此伺服器的所有伺服器管理員。",
+  "cmd_desc_toolbox": "管理已連結的 ToolBox 用戶端",
+  "toolbox_use_slash": "請在 Discord 輸入 /toolbox link，以只有你看得到的訊息取得裝置連結碼。",
   "cmd_desc_help": "顯示所有可用指令或特定指令的詳細資訊。",
   "cmd_desc_getserverlist": "取得機器人所在的伺服器清單。",
   "cmd_desc_getinfo": "取得有關機器人的詳細資訊。",

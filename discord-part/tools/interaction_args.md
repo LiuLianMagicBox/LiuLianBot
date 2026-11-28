@@ -57,4 +57,10 @@ Generated from the command catalogue with `liulianbot commands`.
 | `/role` | `role_id` (str, required) |
 | `/roles` |  |
 | `/roller` | `target` (str, optional) · att, def, map |
+| `/toolbox link` |  |
+| `/toolbox unlink` | `pc` (str, required) |
+| `/toolbox alarm` | `time` (str, required)<br>`pc` (str, optional) |
+| `/toolbox contact` | `user` (user, required) |
+| `/toolbox message` | `user` (user, required)<br>`text` (str, required) |
+| `/toolbox receipt` | `id` (str, required) |
 | `/transfervoice` | `user` (user, required) |

@@ -1,0 +1,5 @@
+{
+  "listen": "127.0.0.1:48750",
+  "stateFile": "toolbox-state.json",
+  "users": {}
+}

@@ -38,6 +38,7 @@ type Bot struct {
 	panels          map[string]*panel
 	logs            logState
 	delivery        *dispatcher
+	toolbox         *tbBridge
 }
 
 func New(root string, cs *config.Store, db *storage.Store, r *r6.Catalog) (*Bot, error) {
@@ -63,6 +64,9 @@ func New(root string, cs *config.Store, db *storage.Store, r *r6.Catalog) (*Bot,
 	s.Identify.Intents = dg.IntentsGuilds | dg.IntentsGuildMembers | dg.IntentsGuildBans | dg.IntentsGuildVoiceStates | dg.IntentsGuildMessages | dg.IntentsDirectMessages | dg.IntentsMessageContent
 	s.SyncEvents = true
 	s.AddHandler(b.gateway)
+	if err := b.initToolbox(root); err != nil {
+		slog.Error("ToolBox configuration unavailable", "error", err)
+	}
 	return b, nil
 }
 
@@ -76,6 +80,12 @@ func (b *Bot) work(f func()) {
 }
 
 func (b *Bot) Run(ctx context.Context) (bool, error) {
+	if b.toolbox != nil {
+		if err := b.toolbox.start(b); err != nil {
+			slog.Error("ToolBox listener unavailable", "error", err)
+			b.toolbox = nil
+		}
+	}
 	if err := b.S.Open(); err != nil {
 		b.shutdown()
 		return false, err

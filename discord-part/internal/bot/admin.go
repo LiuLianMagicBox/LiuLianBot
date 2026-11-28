@@ -21,19 +21,26 @@ func help(r *request) error {
 		if !ok {
 			return r.say(r.t("cmd_not_found", "command", name))
 		}
-		usage := r.cfgNow.Prefix + name
-		for _, o := range s.Options {
-			if o.Required {
-				usage += " <" + o.Name + ">"
-			} else {
-				usage += " [" + o.Name + "]"
+		var usages []string
+		for command, options := range s.invocations {
+			usage := r.cfgNow.Prefix + command
+			if len(s.Subcommands) > 0 {
+				usage = "/" + command
 			}
-		}
-		if name == "announce" {
-			usage = r.cfgNow.Prefix + "announce [#channel] <content>"
+			for _, o := range options {
+				if o.Required {
+					usage += " <" + o.Name + ">"
+				} else {
+					usage += " [" + o.Name + "]"
+				}
+			}
+			if name == "announce" {
+				usage = r.cfgNow.Prefix + "announce [#channel] <content>"
+			}
+			usages = append(usages, usage)
 		}
 		e := embed(r.t("help_command_title", "command", name), r.cat.desc(r.lang, name))
-		field(e, r.t("help_usage_field"), usage)
+		field(e, r.t("help_usage_field"), strings.Join(usages, "\n"))
 		return r.embed(e)
 	}
 	e := embed(r.t("help_menu_title"), r.t("help_menu_desc"))

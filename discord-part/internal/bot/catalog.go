@@ -3,6 +3,7 @@ package bot
 import (
 	"encoding/json"
 	"fmt"
+	"slices"
 	"sort"
 	"strings"
 
@@ -13,14 +14,32 @@ import (
 type option struct {
 	Name, Type, Description string
 	EnglishDescription      string `json:"description_en"`
+	SimplifiedDescription   string `json:"description_zh_cn"`
 	Required                bool
 	Choices                 []string
+	Options                 []option
 }
 
 type spec struct {
-	Name    string `json:"command"`
-	Group   string `json:"command_type"`
-	Options []option
+	Name                  string `json:"command"`
+	Group                 string `json:"command_type"`
+	SimplifiedDescription string `json:"description_zh_cn"`
+	Ephemeral             bool
+	Options               []option
+	Subcommands           []option
+}
+
+// Each invocation is a complete slash command and its arguments, as shown in help.
+func (s spec) invocations(yield func(string, []option) bool) {
+	if len(s.Subcommands) == 0 {
+		yield(s.Name, s.Options)
+		return
+	}
+	for _, sub := range s.Subcommands {
+		if !yield(s.Name+" "+sub.Name, sub.Options) {
+			return
+		}
+	}
 }
 
 type catalog struct {
@@ -98,15 +117,43 @@ func (c catalog) desc(lang, cmd string) string {
 	return s
 }
 
-func (c catalog) commands(lang string) []*discordgo.ApplicationCommand {
-	types := map[string]discordgo.ApplicationCommandOptionType{
-		"str":           discordgo.ApplicationCommandOptionString,
-		"int":           discordgo.ApplicationCommandOptionInteger,
-		"role":          discordgo.ApplicationCommandOptionRole,
-		"user":          discordgo.ApplicationCommandOptionUser,
-		"voice_channel": discordgo.ApplicationCommandOptionChannel,
-		"text_channel":  discordgo.ApplicationCommandOptionChannel,
+var optionTypes = map[string]discordgo.ApplicationCommandOptionType{
+	"subcommand":    discordgo.ApplicationCommandOptionSubCommand,
+	"str":           discordgo.ApplicationCommandOptionString,
+	"int":           discordgo.ApplicationCommandOptionInteger,
+	"role":          discordgo.ApplicationCommandOptionRole,
+	"user":          discordgo.ApplicationCommandOptionUser,
+	"voice_channel": discordgo.ApplicationCommandOptionChannel,
+	"text_channel":  discordgo.ApplicationCommandOptionChannel,
+}
+
+func (v option) discordOption(lang string) *discordgo.ApplicationCommandOption {
+	o := &discordgo.ApplicationCommandOption{
+		Name: v.Name, Description: v.EnglishDescription, Required: v.Required, Type: optionTypes[v.Type],
+		DescriptionLocalizations: map[discordgo.Locale]string{discordgo.EnglishUS: v.EnglishDescription, discordgo.EnglishGB: v.EnglishDescription, discordgo.ChineseTW: v.Description},
 	}
+	if lang == "zh_TW" {
+		o.Description = v.Description
+	}
+	if v.SimplifiedDescription != "" {
+		o.DescriptionLocalizations[discordgo.ChineseCN] = v.SimplifiedDescription
+	}
+	switch v.Type {
+	case "voice_channel":
+		o.ChannelTypes = []discordgo.ChannelType{discordgo.ChannelTypeGuildVoice}
+	case "text_channel":
+		o.ChannelTypes = []discordgo.ChannelType{discordgo.ChannelTypeGuildText, discordgo.ChannelTypeGuildNews}
+	}
+	for _, value := range v.Choices {
+		o.Choices = append(o.Choices, &discordgo.ApplicationCommandOptionChoice{Name: value, Value: value})
+	}
+	for _, child := range v.Options {
+		o.Options = append(o.Options, child.discordOption(lang))
+	}
+	return o
+}
+
+func (c catalog) commands(lang string) []*discordgo.ApplicationCommand {
 	var result []*discordgo.ApplicationCommand
 	for _, s := range c.list {
 		english, chinese := clip(c.desc("en", s.Name), 100), clip(c.desc("zh_TW", s.Name), 100)
@@ -116,24 +163,11 @@ func (c catalog) commands(lang string) []*discordgo.ApplicationCommand {
 				discordgo.EnglishUS: english, discordgo.EnglishGB: english, discordgo.ChineseTW: chinese,
 			},
 		}
-		for _, v := range s.Options {
-			o := &discordgo.ApplicationCommandOption{
-				Name: v.Name, Description: v.EnglishDescription, Required: v.Required, Type: types[v.Type],
-				DescriptionLocalizations: map[discordgo.Locale]string{discordgo.EnglishUS: v.EnglishDescription, discordgo.EnglishGB: v.EnglishDescription, discordgo.ChineseTW: v.Description},
-			}
-			if lang == "zh_TW" {
-				o.Description = v.Description
-			}
-			switch v.Type {
-			case "voice_channel":
-				o.ChannelTypes = []discordgo.ChannelType{discordgo.ChannelTypeGuildVoice}
-			case "text_channel":
-				o.ChannelTypes = []discordgo.ChannelType{discordgo.ChannelTypeGuildText, discordgo.ChannelTypeGuildNews}
-			}
-			for _, value := range v.Choices {
-				o.Choices = append(o.Choices, &discordgo.ApplicationCommandOptionChoice{Name: value, Value: value})
-			}
-			cmd.Options = append(cmd.Options, o)
+		if s.SimplifiedDescription != "" {
+			(*cmd.DescriptionLocalizations)[discordgo.ChineseCN] = s.SimplifiedDescription
+		}
+		for _, v := range slices.Concat(s.Options, s.Subcommands) {
+			cmd.Options = append(cmd.Options, v.discordOption(lang))
 		}
 		result = append(result, cmd)
 	}

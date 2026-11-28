@@ -1,5 +1,10 @@
 # Patch notes
 
+## LiuLianToolBox (2026-11-28)
+
+- The standard bot now registers `/toolbox` with six subcommands for linking devices, alarms, contact and mailbox receipts. The same catalogue feeds Discord registration, `/help` and the generated command reference.
+- Device link codes are private, single-use and valid for five minutes. The desktop API starts on loopback by default. Account grants and MailServer delivery are configurable. [ToolBox setup](docs/discord.md#liuliantoolbox)
+
 ## Documentation (2026-11-28)
 
 - Shortened the English and Hong Kong Chinese quick starts. Source installation, Discord operations and OpenWrt now have dedicated guides. The Android setup links to a separate API reference. [Project guide](README.md)

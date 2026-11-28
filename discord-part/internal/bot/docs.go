@@ -19,19 +19,21 @@ func CommandDocs(w io.Writer) error {
 			group = s.Group
 			fmt.Fprintf(&out, "\n## %s\n\n| Command | Options |\n| --- | --- |\n", group)
 		}
-		var opts []string
-		for _, o := range s.Options {
-			required := "optional"
-			if o.Required {
-				required = "required"
+		for name, options := range s.invocations {
+			var opts []string
+			for _, o := range options {
+				required := "optional"
+				if o.Required {
+					required = "required"
+				}
+				v := fmt.Sprintf("`%s` (%s, %s)", o.Name, o.Type, required)
+				if len(o.Choices) > 0 {
+					v += " · " + strings.Join(o.Choices, ", ")
+				}
+				opts = append(opts, v)
 			}
-			v := fmt.Sprintf("`%s` (%s, %s)", o.Name, o.Type, required)
-			if len(o.Choices) > 0 {
-				v += " · " + strings.Join(o.Choices, ", ")
-			}
-			opts = append(opts, v)
+			fmt.Fprintf(&out, "| `/%s` | %s |\n", name, strings.Join(opts, "<br>"))
 		}
-		fmt.Fprintf(&out, "| `/%s` | %s |\n", s.Name, strings.Join(opts, "<br>"))
 	}
 	_, err = io.WriteString(w, out.String())
 	return err

@@ -31,7 +31,8 @@ type request struct {
 type command func(*request) error
 
 var handlers = map[string]command{
-	"help": help, "getlang": language, "setlang": language, "listguildadmins": permissions, "guildpermissions": permissions, "mypermissions": permissions,
+	"toolbox": toolboxCommand,
+	"help":    help, "getlang": language, "setlang": language, "listguildadmins": permissions, "guildpermissions": permissions, "mypermissions": permissions,
 	"addadmin": admin, "removeadmin": admin, "addguildadmin": admin, "removeguildadmin": admin, "getinfo": info, "getserverlist": serverList,
 	"link": linkAccount, "events": events, "eventjoin": events, "eventleave": events, "eventteams": events, "announce": announce,
 	"role": selfRoles, "roles": selfRoles, "setselfrole": selfRoles, "removeselfrole": selfRoles, "setupcheck": setupCheck, "setlogchannel": setLog,
@@ -132,7 +133,12 @@ func (b *Bot) interaction(i *dg.Interaction) {
 	if user == nil {
 		return
 	}
-	if err := b.S.InteractionRespond(i, &dg.InteractionResponse{Type: dg.InteractionResponseDeferredChannelMessageWithSource}, dg.WithContext(b.ctx)); err != nil {
+	data := i.ApplicationCommandData()
+	ack := &dg.InteractionResponse{Type: dg.InteractionResponseDeferredChannelMessageWithSource}
+	if b.cat.byName[data.Name].Ephemeral {
+		ack.Data = &dg.InteractionResponseData{Flags: dg.MessageFlagsEphemeral}
+	}
+	if err := b.S.InteractionRespond(i, ack, dg.WithContext(b.ctx)); err != nil {
 		report("acknowledge interaction", err)
 		return
 	}
@@ -143,7 +149,6 @@ func (b *Bot) interaction(i *dg.Interaction) {
 		_, _ = b.S.InteractionResponseEdit(i, &dg.WebhookEdit{Content: &text})
 		return
 	}
-	data := i.ApplicationCommandData()
 	args := map[string]string{}
 	for _, o := range data.Options {
 		switch v := o.Value.(type) {
@@ -277,7 +282,11 @@ func (r *request) send(payload *dg.MessageSend) (*dg.Message, error) {
 		}
 		return m, err
 	}
-	return r.S.FollowupMessageCreate(r.interaction, true, &dg.WebhookParams{Content: payload.Content, Embeds: payload.Embeds, Components: payload.Components, AllowedMentions: payload.AllowedMentions}, opt)
+	followup := &dg.WebhookParams{Content: payload.Content, Embeds: payload.Embeds, Components: payload.Components, AllowedMentions: payload.AllowedMentions}
+	if r.cat.byName[r.name].Ephemeral {
+		followup.Flags = dg.MessageFlagsEphemeral
+	}
+	return r.S.FollowupMessageCreate(r.interaction, true, followup, opt)
 }
 
 func (r *request) pages(lines []string) error {

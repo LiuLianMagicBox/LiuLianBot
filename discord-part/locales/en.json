@@ -13,6 +13,8 @@
   "help_type_user": "User Commands",
   "cmd_desc_mypermissions": "Check your permission level in this guild.",
   "cmd_desc_listguildadmins": "List configured guild admins for this server.",
+  "cmd_desc_toolbox": "Manage your linked ToolBox clients",
+  "toolbox_use_slash": "Use the Discord slash command /toolbox link to get a private device link code.",
   "cmd_desc_help": "Show all available commands or details for a specific command.",
   "cmd_desc_getserverlist": "Get a list of all servers the bot is in.",
   "cmd_desc_getinfo": "Get detailed information about the bot.",

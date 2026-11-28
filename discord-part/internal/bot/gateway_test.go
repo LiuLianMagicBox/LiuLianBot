@@ -89,7 +89,7 @@ func TestGatewayReconnectAndLogFlush(t *testing.T) {
 		case strings.HasSuffix(c.path, "/gateway"):
 			return 200, fmt.Sprintf(`{"url":%q}`, "ws"+strings.TrimPrefix(server.URL, "http"))
 		case c.method == "PUT" && strings.Contains(c.path, "/commands"):
-			if len(c.list) != 37 {
+			if len(c.list) != 38 {
 				t.Errorf("registered %d commands", len(c.list))
 			}
 			registrations.Add(1)

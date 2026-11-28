@@ -4,6 +4,12 @@
 
 用 `/help` 或 `>help` 可以查指令。文字指令預設以 `>` 開頭，同 slash 指令共用處理器。伺服器管理員可以用 `/setlang` 揀英文（`en`）或繁體中文（`zh_TW`）。指令參考按所需權限分組，列出每個選項。[按權限查閱指令參數](../discord-part/tools/interaction_args.md)
 
+## LiuLianToolBox
+
+用 `/toolbox link` 取得只有你睇到嘅一次性連結碼，五分鐘內將代碼同服務網址填入桌面程式嘅「Discord 機器人設定」。`/toolbox unlink` 可以撤銷自己一部裝置。`/toolbox alarm` 設定電腦鬧鐘，`contact`、`message` 同 `receipt` 分別用嚟查詢閒置回覆、留言及查看回條。喺 `/help` 嘅 `command` 選項填入 `toolbox`，可以查到每項指令嘅參數。
+
+標準 Bot 會喺登入 Discord 後註冊指令，桌面 API 預設監聽 `127.0.0.1:48750`。管理員要將桌面用嘅 HTTPS 服務網址轉發到呢個位址。預設狀態檔係 `discord-part/toolbox-state.json`。要更改監聽埠或啟用個別帳戶嘅閒置回覆及留言箱，可以將範本複製為 `discord-part/toolbox.json`，亦可以用 `LIULIAN_TOOLBOX_CONFIG` 指定私人設定檔。新增設定檔或更改監聽埠後請重啟 Bot。[設定範本](../discord-part/toolbox.example.json) · [桌面、權限及 MailServer 設定](https://github.com/LiuLianMagicBox/LiuLianToolBox/blob/main/integrations/liulianbot/README.md)
+
 ## 設定伺服器
 
 - 用 `/setrollerchannel` 指定抽地圖同幹員嘅頻道，再用 `/setrollermode` 揀喺頻道定私訊發送結果。

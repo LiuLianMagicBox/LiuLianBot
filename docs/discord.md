@@ -4,6 +4,12 @@
 
 `/help` and `>help` show the available commands. The default text prefix is `>`. Slash and prefix commands use the same handlers. A guild admin can set the server language with `/setlang` (`en` or `zh_TW`). The command reference lists every option and groups commands by the access they require. [Command arguments by permission](../discord-part/tools/interaction_args.md)
 
+## LiuLianToolBox
+
+Run `/toolbox link` for a private, single-use code and enter it within five minutes in the desktop app's Discord Bot Config with the service URL. Use `/toolbox unlink` to revoke one of your PCs and `/toolbox alarm` to schedule an alarm. The `contact`, `message` and `receipt` subcommands handle idle replies and mailbox delivery. Choose `toolbox` as the `command` argument to `/help` to see the syntax for all six.
+
+The standard bot registers the group on Discord login. Its desktop API listens on `127.0.0.1:48750` by default. Point the desktop clients' HTTPS reverse proxy at that listener. Device state defaults to `discord-part/toolbox-state.json`. To change the listener or grant idle and mailbox access to specific accounts, copy the template to `discord-part/toolbox.json` or set `LIULIAN_TOOLBOX_CONFIG` to a private config file. Restart the bot after adding the file or changing the listener. [Template](../discord-part/toolbox.example.json) · [Desktop, account grants and MailServer](https://github.com/LiuLianMagicBox/LiuLianToolBox/blob/main/integrations/liulianbot/README.md)
+
 ## Set up a guild
 
 - Use `/setrollerchannel` to choose where members roll maps and operators. `/setrollermode` selects whether results appear in the channel or by DM.

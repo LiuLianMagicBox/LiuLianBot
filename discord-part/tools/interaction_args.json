@@ -528,6 +528,122 @@
     ]
   },
   {
+    "command": "toolbox",
+    "command_type": "user",
+    "ephemeral": true,
+    "description_zh_cn": "管理已连接的 ToolBox 客户端",
+    "subcommands": [
+      {
+        "name": "link",
+        "type": "subcommand",
+        "description": "取得此帳戶的裝置連結碼",
+        "description_en": "Get a device link code for your account",
+        "description_zh_cn": "获取此账号的设备连接码"
+      },
+      {
+        "name": "unlink",
+        "type": "subcommand",
+        "description": "撤銷自己一部電腦的授權",
+        "description_en": "Revoke one of your own PCs",
+        "description_zh_cn": "撤销自己一台电脑的授权",
+        "options": [
+          {
+            "name": "pc",
+            "type": "str",
+            "description": "自己的電腦名稱或裝置 ID",
+            "description_en": "Your PC name or device ID",
+            "description_zh_cn": "自己的电脑名称或设备 ID",
+            "required": true
+          }
+        ]
+      },
+      {
+        "name": "alarm",
+        "type": "subcommand",
+        "description": "在自己選擇的電腦設定鬧鐘",
+        "description_en": "Schedule an alarm on one of your PCs",
+        "description_zh_cn": "在自己选择的电脑设置闹钟",
+        "options": [
+          {
+            "name": "time",
+            "type": "str",
+            "description": "含時區的時間，例如 2030-06-01T09:00:00+08:00",
+            "description_en": "Time with zone, e.g. 2030-06-01T09:00:00+08:00",
+            "description_zh_cn": "含时区的时间，例如 2030-06-01T09:00:00+08:00",
+            "required": true
+          },
+          {
+            "name": "pc",
+            "type": "str",
+            "description": "自己的電腦名稱或裝置 ID",
+            "description_en": "Your PC name or device ID",
+            "description_zh_cn": "自己的电脑名称或设备 ID",
+            "required": false
+          }
+        ]
+      },
+      {
+        "name": "contact",
+        "type": "subcommand",
+        "description": "向使用者查詢閒置回覆",
+        "description_en": "Contact a user for their idle reply",
+        "description_zh_cn": "向用户查询空闲回复",
+        "options": [
+          {
+            "name": "user",
+            "type": "user",
+            "description": "想聯絡的 Discord 使用者",
+            "description_en": "Discord user to contact",
+            "description_zh_cn": "想联系的 Discord 用户",
+            "required": true
+          }
+        ]
+      },
+      {
+        "name": "message",
+        "type": "subcommand",
+        "description": "在已啟用的留言箱留言",
+        "description_en": "Leave a message in an enabled message box",
+        "description_zh_cn": "在已启用的留言箱留言",
+        "options": [
+          {
+            "name": "user",
+            "type": "user",
+            "description": "想聯絡的 Discord 使用者",
+            "description_en": "Discord user to contact",
+            "description_zh_cn": "想联系的 Discord 用户",
+            "required": true
+          },
+          {
+            "name": "text",
+            "type": "str",
+            "description": "想傳送的留言內容",
+            "description_en": "Message to send",
+            "description_zh_cn": "想发送的留言内容",
+            "required": true
+          }
+        ]
+      },
+      {
+        "name": "receipt",
+        "type": "subcommand",
+        "description": "查看留言送達狀態",
+        "description_en": "Check message delivery status",
+        "description_zh_cn": "查看留言送达状态",
+        "options": [
+          {
+            "name": "id",
+            "type": "str",
+            "description": "送出留言時收到的回條編號",
+            "description_en": "Receipt ID issued when the message was sent",
+            "description_zh_cn": "发送留言时收到的回执编号",
+            "required": true
+          }
+        ]
+      }
+    ]
+  },
+  {
     "command": "transfervoice",
     "command_type": "user",
     "usage": "Usage: >transfervoice @user",

@@ -29,6 +29,8 @@ LiuLianBot 係為《彩虹六號：圍攻》社群而設嘅 Discord 機械人，
 
 喺 Discord 輸入 `/help` 就可以查指令。伺服器管理員可以用 `/setupcheck` 檢查記錄頻道、語音權限同自助身份組排序。
 
+要連結 Windows 電腦，喺 Discord 輸入 `/toolbox link`，再將只有你睇到嘅五分鐘連結碼填入 LiuLianToolBox。Bot 登入時會註冊六個 ToolBox 子指令。[ToolBox 設定同指令](docs/discord_HK.md#liuliantoolbox)
+
 ## 使用指南
 
 | 想做嘅事 | 文件 |

@@ -226,6 +226,9 @@ AGENTS.md
 .streamlit/secrets.toml
 
 config.json
+/discord-part/toolbox.json
+toolbox-state.json
+/discord-part/.toolbox-*
 # No trailing slash: a symlinked install (node_modules -> elsewhere) is a file
 # as far as git is concerned and would slip past the directory-only rule.
 node_modules

@@ -29,6 +29,8 @@ This repository also contains a native Android client. The bot and the companion
 
 In Discord, try `/help`. A guild admin can run `/setupcheck` to check the log channels, voice permissions and self-role hierarchy.
 
+To link a Windows PC, run `/toolbox link` and enter the private five-minute code in LiuLianToolBox. The bot registers the six ToolBox subcommands on login. [ToolBox setup and commands](docs/discord.md#liuliantoolbox)
+
 ## Guides
 
 | Task | Guide |
