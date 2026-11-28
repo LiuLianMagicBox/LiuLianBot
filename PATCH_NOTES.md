@@ -1,5 +1,9 @@
 # Patch notes
 
+## ToolBox voice following (2026-11-29)
+
+- The authenticated desktop sync response includes the linked account's own Discord ID. ToolBox uses it to reject a mismatched desktop Discord session before selecting a voice channel.
+
 ## ToolBox mailbox verification (2026-11-29)
 
 - Mailbox recipients now verify a `@liulian.dev` address from the desktop settings before receiving mail or Discord DMs. Existing grants remain in place; an old grant address does not establish inbox ownership.
