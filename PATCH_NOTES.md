@@ -1,5 +1,9 @@
 # Patch notes
 
+## ToolBox MySQL storage (2026-11-30)
+
+- ToolBox now saves linked devices, pairing, alarms, user settings and receipts in the bot's MySQL database. The first start imports existing device state without issuing new credentials.
+
 ## ToolBox idle replies on voice joins (2026-11-29)
 
 - Members entering an idle ToolBox user's voice channel receive that user's configured reply by DM, at most once per recipient per idle period.

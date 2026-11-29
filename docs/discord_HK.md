@@ -12,7 +12,7 @@
 
 如果閒置使用者已驗證並啟用留言箱，入頻通知同 `/toolbox contact` 回覆都會開放五分鐘留言時段。只要對方仍然閒置，每則私訊即時轉送，計時唔會延長。有幾個可能收件人時，直接回覆原來嘅入頻通知，或者用 `/toolbox message` 選人；伺服器訊息唔會轉送。附件會以原檔送達（最多 10 個，每個 10 MiB、合計 16 MiB）。超出大小上限會改為傳送原文、檔名同可能過期嘅 Discord 下載連結，並提示寄件人。
 
-標準 Bot 會喺登入 Discord 後註冊指令，桌面 API 預設監聽 `127.0.0.1:48750`。官方入口會將 `https://www.liulian.dev/toolbox/v1/` 嘅桌面請求轉發到 Bot。預設狀態檔係 `discord-part/toolbox-state.json`。要更改監聽埠或啟用個別帳戶嘅閒置回覆及留言箱，可以將範本複製為 `discord-part/toolbox.json`，亦可以用 `LIULIAN_TOOLBOX_CONFIG` 指定私人設定檔。新增設定檔或更改監聽埠後請重啟 Bot。[設定範本](../discord-part/toolbox.example.json) · [桌面、權限及 MailServer 設定](https://github.com/LiuLianMagicBox/LiuLianToolBox/blob/main/integrations/liulianbot/README.md)
+標準 Bot 會喺登入 Discord 後註冊指令，桌面 API 預設監聽 `127.0.0.1:48750`。官方入口會將 `https://www.liulian.dev/toolbox/v1/` 嘅桌面請求轉發到 Bot。ToolBox 沿用 Bot 嘅 MySQL 連線，將資料儲存在 `toolbox_state`。升級前請先備份資料庫同舊 JSON 檔。首次啟動會匯入現有嘅 `discord-part/toolbox-state.json`（或設定指定嘅 `stateFile`），之後只會用 MySQL。要更改監聽埠或啟用個別帳戶嘅閒置回覆及留言箱，可以將範本複製為 `discord-part/toolbox.json`，亦可以用 `LIULIAN_TOOLBOX_CONFIG` 指定私人設定檔。新增設定檔或更改監聽埠後請重啟 Bot。[設定範本](../discord-part/toolbox.example.json) · [桌面、權限及 MailServer 設定](https://github.com/LiuLianMagicBox/LiuLianToolBox/blob/main/integrations/liulianbot/README.md)
 
 留言箱收件人需要有 [LiuLian 郵件服務](https://mail.ttvliulian.com/)帳戶。喺桌面「留言箱設定」輸入自己嘅 `@liulian.dev` 地址，要求驗證碼，然後填入信箱收到嘅驗證碼並儲存。電郵同 Discord 私訊都要驗證，升級前由管理員設定嘅地址亦唔例外。管理員要先設好 SMTP；桌面程式唔需要用戶嘅信箱密碼。
 

@@ -57,9 +57,8 @@ func tbT(lang dg.Locale, key string, args ...string) string {
 
 func (b *Bot) initToolbox(root string) error {
 	path := os.Getenv("LIULIAN_TOOLBOX_CONFIG")
-	stateDir := filepath.Dir(path)
+	stateDir := filepath.Join(root, "discord-part")
 	if path == "" {
-		stateDir = filepath.Join(root, "discord-part")
 		path = filepath.Join(stateDir, "toolbox.json")
 		if _, err := os.Stat(path); errors.Is(err, os.ErrNotExist) {
 			path = ""
@@ -67,7 +66,7 @@ func (b *Bot) initToolbox(root string) error {
 			return err
 		}
 	}
-	s, err := newTB(path, stateDir)
+	s, err := newTB(path, stateDir, b.db.DB)
 	if err != nil {
 		return err
 	}
