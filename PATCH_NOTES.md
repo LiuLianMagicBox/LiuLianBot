@@ -3,6 +3,7 @@
 ## ToolBox idle replies on voice joins (2026-11-29)
 
 - Members entering an idle ToolBox user's voice channel receive that user's configured reply by DM, at most once per recipient per idle period.
+- Mailbox-enabled idle replies offer five minutes of immediate private message forwarding, including file attachments. Oversized messages use expiring attachment links with a sender notice; ambiguous recipients require explicit selection.
 
 ## ToolBox voice following (2026-11-29)
 
